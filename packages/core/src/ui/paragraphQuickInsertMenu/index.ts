@@ -93,8 +93,8 @@ export class ParagraphQuickInsertMenu extends BaseScrollFloat {
             const { anchorBlock, isSelectionInSameBlock }
         = editor.selection.getSelection() ?? {};
             if (isSelectionInSameBlock && anchorBlock instanceof ParagraphContent) {
-                if (anchorBlock.text)
-                    return;
+                // if (anchorBlock.text)
+                //     return;
 
                 const label = getLabelFromEvent(event);
                 if (label) {
@@ -103,6 +103,7 @@ export class ParagraphQuickInsertMenu extends BaseScrollFloat {
                         label,
                         block: anchorBlock.parent!,
                         muya: this.muya,
+                        text: anchorBlock.text,
                     });
                 }
             }
