@@ -68,10 +68,10 @@ export class InlineFormatToolbar extends BaseFloat {
         };
 
         const SHIFT_HASH = {
-            h: 'mark',
-            e: 'inline_math',
-            i: 'image',
-            r: 'clear',
+            H: 'mark',
+            E: 'inline_math',
+            I: 'image',
+            R: 'clear',
         } as const;
 
         const handleKeydown = (event: Event) => {
