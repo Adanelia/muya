@@ -55,7 +55,7 @@ export interface IQuickInsertMenuItem {
         shortKeyMap?: {
             altKey: boolean;
             shiftKey: boolean;
-            metaKey: boolean;
+            ctrlKey: boolean;
             code: string;
         };
     }[];
@@ -73,7 +73,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: false,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'Digit0',
                 },
                 icon: paragraphIcon,
@@ -86,7 +86,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: true,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'Minus',
                 },
                 icon: hrIcon,
@@ -99,7 +99,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: true,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'KeyY',
                 },
                 icon: frontMatterIcon,
@@ -117,7 +117,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: false,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'Digit1',
                 },
                 icon: header1Icon,
@@ -130,7 +130,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: false,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'Digit2',
                 },
                 icon: header2Icon,
@@ -143,7 +143,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: false,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'Digit3',
                 },
                 icon: header3Icon,
@@ -156,7 +156,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: false,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'Digit4',
                 },
                 icon: header4Icon,
@@ -169,7 +169,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: false,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'Digit5',
                 },
                 icon: header5Icon,
@@ -182,7 +182,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: false,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'Digit6',
                 },
                 icon: header6Icon,
@@ -201,7 +201,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: false,
                     shiftKey: true,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'KeyT',
                 },
                 icon: newTableIcon,
@@ -214,7 +214,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: true,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'KeyM',
                 },
                 icon: mathBlockIcon,
@@ -227,7 +227,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: true,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'KeyJ',
                 },
                 icon: htmlIcon,
@@ -240,7 +240,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: true,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'KeyC',
                 },
                 icon: codeIcon,
@@ -254,7 +254,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: true,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'KeyQ',
                 },
                 icon: quoteIcon,
@@ -272,7 +272,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: true,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'KeyO',
                 },
                 icon: orderListIcon,
@@ -285,7 +285,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: true,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'KeyU',
                 },
                 icon: bulletListIcon,
@@ -298,7 +298,7 @@ export const MENU_CONFIG: IQuickInsertMenuItem[] = [
                 shortKeyMap: {
                     altKey: true,
                     shiftKey: false,
-                    metaKey: true,
+                    ctrlKey: true,
                     code: 'KeyX',
                 },
                 icon: todoListIcon,
@@ -337,12 +337,12 @@ export function getLabelFromEvent(event: Event) {
     );
 
     const result = ALL_MENU_CONFIG.find((menu) => {
-        const { code, metaKey, shiftKey, altKey } = event as KeyboardEvent;
+        const { code, ctrlKey, shiftKey, altKey } = event as KeyboardEvent;
         const { shortKeyMap = {} as IQuickInsertMenuItem['children'][number]['shortKeyMap'] } = menu;
 
         return (
             code === shortKeyMap?.code
-            && metaKey === shortKeyMap.metaKey
+            && ctrlKey === shortKeyMap.ctrlKey
             && shiftKey === shortKeyMap.shiftKey
             && altKey === shortKeyMap.altKey
         );
