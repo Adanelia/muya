@@ -1,4 +1,5 @@
 import type { VNode } from 'snabbdom';
+import { isKeyboardEvent } from '../../utils';
 import { ScrollPage } from '../../block/scrollPage';
 import emptyStates from '../../config/emptyStates';
 import BaseFloat from '../baseFloat';
@@ -60,7 +61,8 @@ export class ParagraphFrontMenu extends BaseFloat {
 
     override listen() {
         const { container } = this;
-        const { eventCenter } = this.muya;
+        // const { eventCenter } = this.muya;
+        const { eventCenter, domNode, editor } = this.muya;
         super.listen();
         eventCenter.subscribe('muya-front-menu', ({ reference, block }) => {
             if (reference) {
@@ -80,6 +82,37 @@ export class ParagraphFrontMenu extends BaseFloat {
         };
 
         eventCenter.attachDOMEvent(container!, 'mouseleave', enterLeaveHandler);
+        
+        const SHIFT_HASH = {
+            P: 'duplicate',
+            N: 'new',
+            D: 'delete',
+        } as const;
+        
+        const handleKeydown = (event: Event) => {
+            if (!isKeyboardEvent(event))
+                return;
+            
+            const { key, shiftKey, metaKey, ctrlKey } = event;
+            const selection = editor.selection.getSelection();
+            if (!selection)
+                return;
+            
+            const { anchorBlock, isSelectionInSameBlock } = selection;
+            
+            if (anchorBlock && isSelectionInSameBlock) {
+                if (!metaKey && !ctrlKey)
+                    return;
+                
+                if (shiftKey) {
+                    if (Object.keys(SHIFT_HASH).includes(key)) {
+                        this.selectItem(event, { label: SHIFT_HASH[key as keyof typeof SHIFT_HASH] });
+                    }
+                }
+            }
+        };
+        
+        eventCenter.attachDOMEvent(domNode, 'keydown', handleKeydown);
     }
 
     renderSubMenu(subMenu: IQuickInsertMenuItem['children']) {
