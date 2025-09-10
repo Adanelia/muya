@@ -44,7 +44,7 @@ export function getImageSrc(src: string) {
         else {
             return {
                 isUnknownType: false,
-                src: `file://${src}`,
+                src,
             };
         }
     }
